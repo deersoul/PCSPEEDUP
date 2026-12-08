@@ -1,0 +1,64 @@
+{
+  "name": "pc-ppalla-gym",
+  "productName": "PC빨라GYM",
+  "version": "0.2.1",
+  "private": true,
+  "description": "Windows PC 성능 진단과 메모리 및 임시 파일 정리",
+  "author": "PC빨라GYM",
+  "main": "app/main.js",
+  "scripts": {
+    "native": "node scripts/build-native.js",
+    "start": "npm run native && electron .",
+    "test": "node --test tests/*.test.js",
+    "build": "npm run native && electron-builder --win nsis --x64"
+  },
+  "build": {
+    "appId": "kr.pcfastgym.desktop",
+    "artifactName": "PC빨라GYM-Setup-${version}-${arch}.${ext}",
+    "files": [
+      "app/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "native/bin/GymHelper.exe",
+        "to": "GymHelper.exe"
+      },
+      {
+        "from": "native/bin/RamCache.exe",
+        "to": "RamCache.exe"
+      },
+      {
+        "from": "native/bin/StartupSetting.exe",
+        "to": "StartupSetting.exe"
+      }
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "assets/gym.ico",
+      "signExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "include": "scripts/installer.nsh",
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "runAfterFinish": false,
+      "installerLanguages": [
+        "ko_KR",
+        "en_US"
+      ]
+    }
+  },
+  "overrides": {
+    "app-builder-lib": { "tar": "8.1.5" }
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0"
+  }
+}

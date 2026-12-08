@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'"
+    />
+    <title>PC빨라GYM</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="project-tools.js"></script>
+    <script defer src="ui.js"></script>
+  </head>
+  <body>
+    <aside>
+      <div class="brand">
+        <img src="icon.png" alt="" /><b>PC빨라<i>GYM</i></b>
+      </div>
+      <nav aria-label="메뉴">
+        <button data-page="home" class="active">
+          <span class="navicon">▦</span>대시보드
+        </button>
+        <button data-page="report">
+          <span class="navicon">≋</span>진단 결과
+        </button>
+        <button data-page="tools">
+          <span class="navicon">⌘</span>정리 도구
+        </button>
+      </nav>
+      <div class="device">
+        <span class="dot"></span><strong id="host">내 PC</strong
+        ><small>Windows · x64</small>
+      </div>
+    </aside>
+    <main>
+      <header>
+        <h1 id="pageTitle">성능 대시보드</h1>
+        <span class="stamp" id="stamp">PC 상태 확인 중</span>
+      </header>
+      <section id="hero">
+        <div class="heroCopy">
+          <div class="heroLabel"><span class="dot"></span> 성능 진단</div>
+          <h2>지금 왜 느리지?</h2>
+          <p>
+            10초 동안 내 PC를 측정하고<br />어떤 앱이 자원을 많이 쓰는지
+            확인하세요.
+          </p>
+          <button id="diagnose" class="primary">
+            <span>▶</span> 10초 진단 시작
+          </button>
+        </div>
+        <div class="dial">
+          <canvas
+            id="gauge"
+            width="540"
+            height="312"
+            aria-hidden="true"
+          ></canvas>
+          <div><b id="dialValue">—</b><small>메모리 사용률</small></div>
+        </div>
+      </section>
+      <section id="metricsSection">
+        <div class="sectionTitle">
+          <h2>리소스 현황</h2>
+          <span id="metricLabel">현재 사용량</span>
+        </div>
+        <div class="metrics">
+          <article class="metric">
+            <small><em class="chip cpu"></em>CPU</small><b id="cpuValue">—</b
+            ><progress id="cpuBar" max="100" value="0"></progress>
+            <p id="cpuHint">프로세서 사용률</p>
+          </article>
+          <article class="metric">
+            <small><em class="chip ram"></em>메모리</small
+            ><b id="memoryValue">—</b
+            ><progress id="memoryBar" max="100" value="0"></progress>
+            <p id="memoryHint">사용 가능한 메모리</p>
+          </article>
+          <article class="metric">
+            <small><em class="chip disk"></em>디스크</small
+            ><b id="diskValue">—</b
+            ><progress id="diskBar" max="100" value="0"></progress>
+            <p>가장 바쁜 드라이브의 활성 시간</p>
+          </article>
+        </div>
+      </section>
+      <section id="reportSection" hidden>
+        <div class="sectionTitle">
+          <h2>10초 측정 결과</h2>
+          <button class="textButton" id="measureAgain">다시 진단 ↗</button>
+        </div>
+        <article class="report">
+          <h3 id="verdict">아직 진단 기록이 없어요</h3>
+          <p id="detail">
+            10초 진단을 실행하면 측정값과 앱별 사용량이 여기에 표시됩니다.
+          </p>
+          <div id="ranking" hidden>
+            <div class="sorts" aria-label="앱 정렬 기준">
+              <button data-sort="memory">메모리</button
+              ><button data-sort="cpu">CPU</button
+              ><button data-sort="disk">디스크</button>
+            </div>
+            <ol id="rankList"></ol>
+          </div>
+        </article>
+      </section>
+      <section id="toolsSection">
+        <div class="sectionTitle"><h2>정리 도구</h2></div>
+        <article id="comparePanel" class="report comparePanel" hidden>
+          <h3 id="compareTitle"></h3>
+          <p id="compareInfo"></p>
+          <div id="compareTable"></div>
+          <button id="compareNext" class="textButton">정리 후 10초 측정</button>
+          <button id="compareReset" class="textButton">비교 닫기</button>
+        </article>
+        <div class="tools">
+          <button id="ramTool">
+            <span class="toolIcon violet">▥</span
+            ><span
+              ><strong>RAM 정리</strong
+              ><small>낮은 우선순위 대기 캐시 비우기</small></span
+            ><i>↗</i>
+          </button>
+          <button id="tempTool">
+            <span class="toolIcon amber">▱</span
+            ><span
+              ><strong>임시 파일 정리</strong
+              ><small>오래된 임시 파일 검사 및 삭제</small></span
+            ><i>↗</i>
+          </button>
+          <button id="focusTool">
+            <span class="toolIcon lime">ϟ</span
+            ><span
+              ><strong id="focusLabel">10분 집중 모드</strong
+              ><small id="focusHint">동기화 앱의 CPU 우선순위 조절</small></span
+            ><i>↗</i>
+          </button>
+          <button id="appsTool">
+            <span class="toolIcon blue">▤</span
+            ><span
+              ><strong>사용하지 않는 앱 닫기</strong
+              ><small>열린 앱을 선택해 메모리 확보</small></span
+            ><i>↗</i>
+          </button>
+          <button id="setsTool">
+            <span class="toolIcon blue">▦</span
+            ><span
+              ><strong>개발 종료 작업 세트</strong
+              ><small>프로젝트별로 등록한 앱과 서버 닫기</small></span
+            ><i>↗</i>
+          </button>
+          <button id="compareTool">
+            <span class="toolIcon lime">⇄</span
+            ><span
+              ><strong id="compareLabel">정리 전후 10초 비교</strong
+              ><small>CPU·디스크·가용 메모리 변화 확인</small></span
+            ><i>↗</i>
+          </button>
+          <button id="startupTool">
+            <span class="toolIcon violet">◷</span
+            ><span
+              ><strong>시작 앱 점검</strong
+              ><small>PC 부팅 후 자동으로 시작되는 앱 켜기·끄기</small></span
+            ><i>↗</i>
+          </button>
+        </div>
+      </section>
+      <p id="status" role="status" hidden></p>
+    </main>
+    <dialog id="modal">
+      <div class="modalHead">
+        <h2 id="modalTitle"></h2>
+        <button id="dismiss" aria-label="닫기">×</button>
+      </div>
+      <div id="modalBody"></div>
+      <div id="actions"></div>
+    </dialog>
+  </body>
+</html>

@@ -12,6 +12,12 @@ PC가 버벅일 때 10초 동안 CPU·메모리·디스크를 측정해 어떤 �
 
 ![PC빨라GYM 대시보드에서 10초 진단을 진행하며 CPU, 메모리, 디스크 사용률을 표시하는 화면](docs/screenshots/diagnosis.png)
 
+### 10초 진단 결과
+
+진단이 끝나면 메모리·CPU·디스크 탭에서 앱별 사용량 순위를 확인할 수 있습니다. 아래 측정에서는 Chrome이 2.9 GB로 메모리를 가장 많이 사용했습니다.
+
+![10초 진단 결과의 메모리 탭에서 chrome.exe가 2.9 GB로 1위이고, 그 아래에 다른 프로세스의 사용량이 표시된 화면](docs/screenshots/diagnosis-result.png)
+
 ### 정리 도구
 
 ![RAM 정리, 임시 파일 정리, 10분 집중 모드, 사용하지 않는 앱 닫기, 개발 종료 작업 세트, 정리 전후 10초 비교, 시작 앱 점검을 선택하는 화면](docs/screenshots/cleanup-tools.png)
